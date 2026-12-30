@@ -9,7 +9,7 @@
   {{ .Content }}
 
   <h2 id="contact">Contact</h2>
-  <p>{{ with site.Params.email }}Email: <a href="mailto:{{ . }}">{{ . }}</a>. {{ end }}GitHub: <a href="{{ site.Params.github }}">{{ path.Base site.Params.github }}</a>.</p>
+  <p>{{ range $i, $s := site.Params.social }}{{ if $i }}, {{ end }}<a rel="me" href="{{ $s.url }}">{{ $s.name }}</a>{{ end }}</p>
 
   {{- /* Kept in content/personal/_index.md so it can become its own page; see README. */ -}}
   {{- /* Hugo returns this page even when it is a draft; show a draft only in the local preview. */ -}}

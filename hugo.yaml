@@ -8,9 +8,13 @@ capitalizeListTitles: false
 params:
   description: Mathematics, worked out in writing.
   author: Connor Harrison
-  github: https://github.com/charrisonpro
-  # Public contact address. While it is empty, the site offers GitHub instead.
-  email: ""
+  # Shown in the footer and under Contact on the About page, in this order.
+  # Posts point readers with questions to the first one.
+  social:
+    - { name: GitHub, url: "https://github.com/charrisonpro" }
+    # - { name: LinkedIn, url: "" }
+    # - { name: ORCID, url: "" }
+    # - { name: Mathstodon, url: "" }
 
 menus:
   main:

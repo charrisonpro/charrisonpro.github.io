@@ -25,7 +25,7 @@ The folder name becomes the address, `/posts/<year>/my-slug/`; do not change it 
 | About | `content/about/index.md` | `photo.jpg` in the same folder is shown |
 | Personal paragraph | `content/personal/_index.md` | published only after `draft: false`; until then it shows in `hugo server` |
 
-The public email address is `params.email` in `hugo.yaml`.
+Social links are listed under `params.social` in `hugo.yaml`. The site shows no email address.
 
 ### Give Personal its own page
 

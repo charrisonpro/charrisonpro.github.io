@@ -36,10 +36,9 @@
     {{- block "main" . }}{{ end }}
   </main>
   <footer class="bottom">
-    {{- with site.Params.email }}
-    <a href="mailto:{{ . }}">Email</a>
+    {{- range site.Params.social }}
+    <a rel="me" href="{{ .url }}">{{ .name }}</a>
     {{- end }}
-    <a href="{{ site.Params.github }}">GitHub</a>
     <a href="{{ "index.xml" | relURL }}">RSS</a>
     <a href="{{ "about/#colophon" | relURL }}">Colophon</a>
   </footer>

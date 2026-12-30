@@ -1,5 +1,3 @@
-{{- with site.Params.email -}}
-<a href="mailto:{{ . }}">email me</a>
-{{- else -}}
-<a href="{{ site.Params.github }}">find me on GitHub</a>
+{{- with index site.Params.social 0 -}}
+<a href="{{ .url }}">find me on {{ .name }}</a>
 {{- end -}}

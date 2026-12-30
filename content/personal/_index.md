@@ -6,7 +6,7 @@ build:
   render: never
   list: never
 # While this is true, the paragraph appears only in the local preview (hugo server).
-draft: true
+draft: false
 ---
 
-[Your paragraph goes here: two or three sentences on life outside mathematics.]
+Away from mathematics, I like good books, long walks and unhurried meals with friends. I am usually partway through more books than I should be.
