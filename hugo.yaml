@@ -1,0 +1,50 @@
+baseURL: https://charrisonpro.github.io/
+title: Prodigal Proofs
+locale: en-us
+timeZone: America/Los_Angeles
+enableRobotsTXT: true
+capitalizeListTitles: false
+
+params:
+  description: Mathematics, worked out in writing.
+  author: Connor Harrison
+  github: https://github.com/charrisonpro
+  # Public contact address. While it is empty, the site offers GitHub instead.
+  email: ""
+
+menus:
+  main:
+    - { name: Writing, pageRef: /posts, weight: 10 }
+    - { name: Topics, pageRef: /topics, weight: 20 }
+    - { name: Research, pageRef: /research, weight: 30 }
+    - { name: CV, pageRef: /cv, weight: 40 }
+    - { name: About, pageRef: /about, weight: 50 }
+
+# `topic` is not a taxonomy: posts name one topic, and /topics/ lists them
+# under the headings kept by hand in content/topics/_index.md.
+taxonomies:
+  tag: tags
+  series: series
+
+permalinks:
+  page:
+    posts: /posts/:year/:slugorcontentbasename/
+    notes: /notes/:slugorcontentbasename/
+
+# RSS for posts only, at /index.xml.
+outputs:
+  home: [html, rss]
+  section: [html]
+  taxonomy: [html]
+  term: [html]
+
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['$$', '$$'], ['\[', '\]']]
+          inline: [['$', '$'], ['\(', '\)']]

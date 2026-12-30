@@ -1,0 +1,19 @@
+{{ define "main" }}
+<h1 class="site-title">{{ site.Title }}</h1>
+<p class="tagline">{{ site.Params.description }}</p>
+{{ .Content }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- with where $posts "Params.featured" true | first 6 }}
+<section>
+  <h2>Featured</h2>
+  {{ partial "post-list.html" (dict "pages" . "describe" true) }}
+</section>
+{{- end }}
+{{- with first 5 $posts.ByDate.Reverse }}
+<section>
+  <h2>Recent</h2>
+  {{ partial "post-list.html" (dict "pages" . "describe" true) }}
+  <p><a href="{{ "posts/" | relURL }}">All writing</a></p>
+</section>
+{{- end }}
+{{ end }}

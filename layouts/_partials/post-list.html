@@ -1,0 +1,13 @@
+{{- /* pages: the posts; describe: also show descriptions. */ -}}
+<ul class="posts">
+  {{- range .pages }}
+  <li>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (cond (eq $.describe true) "Jan 2, 2006" "Jan 2") }}</time>
+    <div>
+      <a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- if $.describe }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
+      {{- partial "tags.html" . }}
+    </div>
+  </li>
+  {{- end }}
+</ul>

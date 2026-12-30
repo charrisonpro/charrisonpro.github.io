@@ -1,0 +1,12 @@
+---
+title: Personal
+# Shown as a paragraph on the About page, not as a page of its own.
+# README.md says how to turn it into one.
+build:
+  render: never
+  list: never
+# While this is true, the paragraph appears only in the local preview (hugo server).
+draft: true
+---
+
+[Your paragraph goes here: two or three sentences on life outside mathematics.]

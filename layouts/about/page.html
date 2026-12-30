@@ -1,0 +1,26 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{- /* Appears once photo.jpg (or .png, .webp) sits beside content/about/index.md. */ -}}
+  {{- with .Resources.GetMatch "photo.*" }}
+  {{- $img := .Fill "480x480" }}
+  <img class="photo" src="{{ $img.RelPermalink }}" width="240" height="240" alt="{{ site.Params.author }}">
+  {{- end }}
+  {{ .Content }}
+
+  <h2 id="contact">Contact</h2>
+  <p>{{ with site.Params.email }}Email: <a href="mailto:{{ . }}">{{ . }}</a>. {{ end }}GitHub: <a href="{{ site.Params.github }}">{{ path.Base site.Params.github }}</a>.</p>
+
+  {{- /* Kept in content/personal/_index.md so it can become its own page; see README. */ -}}
+  {{- /* Hugo returns this page even when it is a draft; show a draft only in the local preview. */ -}}
+  {{- with site.GetPage "/personal" }}
+  {{- if and .Content (or (not .Draft) hugo.IsServer) }}
+  <h2 id="personal">Personal</h2>
+  {{ .Content }}
+  {{- end }}
+  {{- end }}
+
+  <h2 id="colophon">Colophon</h2>
+  {{ .Params.colophon | .RenderString (dict "display" "block") }}
+</article>
+{{ end }}
