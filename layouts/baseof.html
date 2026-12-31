@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- /* Render the body first, so the math hook can record that KaTeX's CSS is needed. */ -}}
+  {{- $_ := .Content }}
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  {{- $desc := .Description | default site.Params.description }}
+  <meta name="description" content="{{ $desc }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="{{ if in (slice "posts" "notes") .Type }}{{ cond .IsPage "article" "website" }}{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | relURL }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  {{- if .Store.Get "hasMath" }}
+  <link rel="stylesheet" href="{{ (resources.Get "css/katex.min.css").RelPermalink }}">
+  {{- end }}
+  {{- $css := slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}?v={{ substr ($css.Content | sha256) 0 8 }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="wordmark" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <nav aria-label="Main">
+      {{- $here := . }}
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or ($here.IsMenuCurrent "main" .) ($here.HasMenuCurrent "main" .) (and $here.Section .Page (eq .Page.Section $here.Section)) }} aria-current="{{ cond ($here.IsMenuCurrent "main" .) "page" "true" }}"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+  </header>
+  <main id="main">
+    {{- block "main" . }}{{ end }}
+  </main>
+  <footer class="bottom">
+    {{- range site.Params.social }}
+    <a rel="me" href="{{ .url }}">{{ .name }}</a>
+    {{- end }}
+    <a href="{{ "index.xml" | relURL }}">RSS</a>
+    <a href="{{ "about/#colophon" | relURL }}">Colophon</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{- $subjects := .Params.subjects }}
+{{- $pages := where site.RegularPages "Section" "in" (slice "posts" "notes") }}
+{{- $keys := slice }}{{ range $subjects }}{{ $keys = $keys | append .key }}{{ end }}
+{{- /* A misspelled or missing topic would silently drop a post from this page. */ -}}
+{{- range $pages }}
+  {{- if not (in $keys .Params.topic) }}{{ errorf "%s: topic %q is not listed in content/topics/_index.md" .File.Path (string .Params.topic) }}{{ end }}
+{{- end }}
+{{- $shown := false }}
+{{- range $subjects }}
+{{- with where $pages "Params.topic" .key }}{{ $shown = true }}{{ end }}
+{{- $s := . }}
+{{- with where $pages "Params.topic" .key }}
+<section>
+  <h2 id="{{ $s.key }}">{{ $s.title }}</h2>
+  {{- with $s.description }}<p>{{ . }}</p>{{ end }}
+  <ul class="topic">
+    {{- $seen := slice }}
+    {{- range .ByDate }}
+      {{- $series := index (.GetTerms "series") 0 }}
+      {{- if not $series }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- else if not (in $seen $series.RelPermalink) }}
+        {{- $seen = $seen | append $series.RelPermalink }}
+    <li><a href="{{ $series.RelPermalink }}">{{ $series.LinkTitle }}</a> <span class="meta">series</span>
+      <ol>
+        {{- range partial "series-parts.html" $series }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ol>
+    </li>
+      {{- end }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
+{{- if not $shown }}
+<p>Nothing is published here yet. Subjects to come: {{ delimit (apply $subjects "index" "." "title") ", " ", and " }}.</p>
+{{- end }}
+{{ end }}

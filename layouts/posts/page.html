@@ -1,0 +1,47 @@
+{{ define "main" }}
+<article>
+  <header class="post-head">
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{- if gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }} (updated {{ .Lastmod.Format "January 2, 2006" }}){{ end }}
+      · {{ .ReadingTime }} min read
+      {{- with .GetTerms "tags" }} · {{ partial "tags.html" $ }}{{ end }}
+    </p>
+  </header>
+
+  {{- $prev := .PrevInSection }}{{ $next := .NextInSection }}{{ $by := "" }}
+  {{- with index (.GetTerms "series") 0 }}
+    {{- $parts := partial "series-parts.html" . }}
+    {{- $pos := 0 }}
+    {{- range $i, $p := $parts }}{{ if eq $p $ }}{{ $pos = $i }}{{ end }}{{ end }}
+    {{- if gt (len $parts) 1 }}
+      {{- $by = " in series" }}
+      {{- $prev = cond (gt $pos 0) (index $parts (sub $pos 1)) nil }}
+      {{- $next = cond (lt (add $pos 1) (len $parts)) (index $parts (add $pos 1)) nil }}
+    {{- end }}
+  <aside class="series" aria-label="Series">
+    <p>Part {{ add $pos 1 }} of {{ len $parts }} in <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
+    {{- if gt (len $parts) 1 }}
+    <ol>
+      {{- range $parts }}
+      <li>{{ if eq . $ }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </aside>
+  {{- end }}
+
+  <div class="body">
+    {{ .Content }}
+  </div>
+
+  <p class="reply">Found an error, or have a question? Please {{ partial "contact.html" . }}.</p>
+  {{- if or $prev $next }}
+  <nav class="prevnext" aria-label="More posts">
+    {{- with $prev }}<a rel="prev" href="{{ .RelPermalink }}"><span>Previous{{ $by }}</span>{{ .Title }}</a>{{ end }}
+    {{- with $next }}<a rel="next" href="{{ .RelPermalink }}"><span>Next{{ $by }}</span>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

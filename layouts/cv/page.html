@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="cv">
+  <h1>{{ .Title }}</h1>
+  {{- /* Appears once a PDF sits beside content/cv/index.md. */ -}}
+  {{- with .Resources.GetMatch "*.pdf" }}
+  <p class="pdf"><a href="{{ .RelPermalink }}">Download as PDF</a></p>
+  {{- end }}
+  {{ .Content }}
+</article>
+{{ end }}

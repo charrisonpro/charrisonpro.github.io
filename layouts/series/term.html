@@ -1,0 +1,13 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{- with partial "series-parts.html" . }}
+<ol class="parts">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
+  {{- end }}
+</ol>
+{{- else }}
+<p>The first part is not yet published.</p>
+{{- end }}
+{{ end }}
